@@ -52,10 +52,10 @@ public class MemberRestController {
 
     @GetMapping("/{id}/get-subscriptions")
         public List<Subscription> getSubscriptions(@PathVariable("id") Long memberId) {
-            return services.getAllSubscriptions().stream()
-                    .filter(s -> s.getMember().getIdMember().equals(memberId))
-                    .toList();
-        }
+        return services.getAllSubscriptions().stream()
+                .filter(s -> s.getMember() != null && memberId.equals(s.getMember().getIdMember()))
+                .toList();
+    }
 
         // ----------------- Example Query -----------------
         // Get members with subscriptions ending after a certain date

@@ -24,6 +24,7 @@ public class Subscription implements Serializable {
     Double price;
     LocalDate startDate;
     LocalDate endDate;
+    Duration duration ;
 
     @Enumerated(EnumType.STRING)
     Status status; //

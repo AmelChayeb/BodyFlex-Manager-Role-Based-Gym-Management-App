@@ -14,7 +14,7 @@ public class SubscriptionRestController {
 
     private final IServices services;
 
-    @GetMapping("getall/all")
+    @GetMapping("getall-subscriptions")
     public List<Subscription> getAllSubscriptions() {
         return services.getAllSubscriptions();
     }
