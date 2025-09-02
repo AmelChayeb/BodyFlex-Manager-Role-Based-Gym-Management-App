@@ -43,7 +43,7 @@ public class MemberRestController {
         }
 
         // ----------------- Subscriptions -----------------
-        @PostMapping("/{id}/add-subscription")
+        @PostMapping("/{id}/add-subscriptiontomember")
         public Subscription addSubscription(
                 @PathVariable("id") Long memberId,
                 @RequestBody Subscription subscription) {
@@ -57,15 +57,5 @@ public class MemberRestController {
                 .toList();
     }
 
-        // ----------------- Example Query -----------------
-        // Get members with subscriptions ending after a certain date
-        @GetMapping("/subscriptions-ending-after/{date}")
-        public List<Member> getMembersWithSubscriptionsEndingAfter(
-                @PathVariable("date") @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate date) {
 
-            return services.getAllMembers().stream()
-                    .filter(m -> m.getSubscriptions().stream()
-                            .anyMatch(s -> s.getEndDate().isAfter(date)))
-                    .toList();
-        }
     }
