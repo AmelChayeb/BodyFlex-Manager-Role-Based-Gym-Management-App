@@ -23,9 +23,28 @@ public class Member implements Serializable {
     String firstName;
     String lastName;
     Integer age;
+
+    public double getReste() {
+        return reste;
+    }
+
+    public void setReste(double reste) {
+        this.reste = reste;
+    }
+
+    public double getPrix() {
+        return prix;
+    }
+
+    public void setPrix(double prix) {
+        this.prix = prix;
+    }
+
     String phoneNumber;
     LocalDate startDate;
     LocalDate endDate;
+    double prix;
+    double reste;
     @Enumerated(EnumType.STRING)
     ProgramType programType;
 
