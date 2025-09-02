@@ -20,6 +20,8 @@ public interface IServices {
     // ----------------- Subscription -----------------
     Subscription addSubscription(Subscription subscription, Long memberId);
 
+    Subscription addSubscriptiondetails(Subscription subscription);
+
     Subscription updateSubscription(Subscription subscription);
 
     void deleteSubscription(Long idSubscription);

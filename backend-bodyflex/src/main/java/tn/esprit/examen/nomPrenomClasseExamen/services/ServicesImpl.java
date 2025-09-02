@@ -2,12 +2,10 @@ package tn.esprit.examen.nomPrenomClasseExamen.services;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.examen.nomPrenomClasseExamen.entities.*;
 import tn.esprit.examen.nomPrenomClasseExamen.repositories.*;
 
-import java.time.LocalDate;
 import java.util.List;
 @Service
 @RequiredArgsConstructor
@@ -56,6 +54,11 @@ public class ServicesImpl implements IServices {
         log.info("Adding subscription for member: {}", member.getFirstName());
         return subscriptionRepository.save(subscription);
     }
+    @Override
+    public Subscription addSubscriptiondetails(Subscription subscription) {
+        return subscriptionRepository.save(subscription);
+    }
+
 
     @Override
     public Subscription updateSubscription(Subscription subscription) {

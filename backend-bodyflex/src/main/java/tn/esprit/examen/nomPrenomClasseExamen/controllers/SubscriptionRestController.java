@@ -19,9 +19,25 @@ public class SubscriptionRestController {
         return services.getAllSubscriptions();
     }
 
+    // Add subscription with member ID (optional)
+    @PostMapping("add-with-member/{memberId}")
+    public Subscription addSubscription(@RequestBody Subscription subscription,
+                                        @PathVariable Long memberId) {
+        return services.addSubscription(subscription, memberId);
+    }
+    // Simple add subscription (without member lookup)
+    @PostMapping("addSubscriptionDetails")
+    public Subscription addSubscriptionDetails(@RequestBody Subscription subscription) {
+        return services.addSubscriptiondetails(subscription);
+    }
 
+    // Update subscription
+    @PutMapping("updateSubscription")
+    public Subscription updateSubscription(@RequestBody Subscription subscription) {
+        return services.updateSubscription(subscription);
+    }
 
-        @DeleteMapping("delete/{id}")
+        @DeleteMapping("deleteSubscription/{id}")
     public void deleteSubscription(@PathVariable Long id) {
         services.deleteSubscription(id);
     }
