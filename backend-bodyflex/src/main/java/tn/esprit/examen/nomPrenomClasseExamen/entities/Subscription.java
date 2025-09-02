@@ -20,7 +20,7 @@ public class Subscription implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long idSubscription;
 
-    String type;   // Monthly, Quarterly, Yearly
+    String type;
     Double price;
 
     @Enumerated(EnumType.STRING)
@@ -29,7 +29,7 @@ public class Subscription implements Serializable {
     @Enumerated(EnumType.STRING)
     Status status; //
 
-    @ManyToOne
-    @JoinColumn(name = "member_id", nullable = false)
+    @ManyToOne(optional = true)
+    @JoinColumn(name = "member_id", nullable = true)
     Member member;
 }

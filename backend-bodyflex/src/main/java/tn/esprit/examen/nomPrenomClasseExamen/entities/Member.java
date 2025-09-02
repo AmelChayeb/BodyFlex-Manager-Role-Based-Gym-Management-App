@@ -19,7 +19,6 @@ public class Member implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long idMember;
-
     String firstName;
     String lastName;
     Integer age;

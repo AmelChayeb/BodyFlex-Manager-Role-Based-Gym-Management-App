@@ -32,12 +32,12 @@ public class SubscriptionRestController {
     }
 
     // Update subscription
-    @PutMapping("updateSubscription")
+    @PutMapping("update")
     public Subscription updateSubscription(@RequestBody Subscription subscription) {
         return services.updateSubscription(subscription);
     }
 
-        @DeleteMapping("deleteSubscription/{id}")
+        @DeleteMapping("delete/{id}")
     public void deleteSubscription(@PathVariable Long id) {
         services.deleteSubscription(id);
     }
